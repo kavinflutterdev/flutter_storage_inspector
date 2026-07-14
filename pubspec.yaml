@@ -1,0 +1,28 @@
+name: flutter_storage_inspector
+description: >
+  A Flutter package scaffold for building developer-focused local storage
+  inspection tooling across Flutter-supported platforms.
+version: 0.0.1
+homepage: https://github.com/your-organization/flutter_storage_inspector
+repository: https://github.com/your-organization/flutter_storage_inspector
+issue_tracker: https://github.com/your-organization/flutter_storage_inspector/issues
+topics:
+  - developer-tools
+  - debug
+  - storage
+  - flutter
+
+environment:
+  sdk: ^3.7.2
+  flutter: ">=3.29.3"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
