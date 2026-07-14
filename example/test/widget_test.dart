@@ -1,12 +1,19 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_storage_inspector/flutter_storage_inspector.dart';
 import 'package:flutter_storage_inspector_example/main.dart';
 
 void main() {
-  testWidgets('renders the package scaffold message', (tester) async {
-    await tester.pumpWidget(const ExampleApp());
+  testWidgets('renders the demo app shell', (tester) async {
+    final controller = StorageInspectorController(
+      adapters: const <StorageAdapter>[],
+    );
 
-    expect(find.text('Storage Inspector Example'), findsOneWidget);
-    expect(find.text('Package scaffold ready'), findsOneWidget);
-    expect(find.text('Package: flutter_storage_inspector'), findsOneWidget);
+    await tester.pumpWidget(ExampleApp(controller: controller));
+
+    expect(find.text('Storage Inspector Demo'), findsOneWidget);
+    expect(
+      find.text('Debug local storage like a first-class tool.'),
+      findsOneWidget,
+    );
   });
 }

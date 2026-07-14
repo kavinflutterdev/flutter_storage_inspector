@@ -31,6 +31,10 @@ jobs:
       - name: Run tests
         run: flutter test
 
+      - name: Run example tests
+        run: flutter test
+        working-directory: example
+
       - name: Build example web app
         run: flutter build web
         working-directory: example
