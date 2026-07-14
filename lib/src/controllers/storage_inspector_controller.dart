@@ -16,13 +16,17 @@ import '../utils/storage_value_codec.dart';
 
 /// Coordinates loading, filtering, sorting, and mutations for the UI.
 final class StorageInspectorController extends ChangeNotifier {
+  /// Creates a controller for the provided [adapters].
   StorageInspectorController({
     required List<StorageAdapter> adapters,
     this.autoRefreshInterval = const Duration(seconds: 2),
   }) : _adapters = List<StorageAdapter>.unmodifiable(adapters);
 
   final List<StorageAdapter> _adapters;
+
+  /// Periodic refresh interval used when live updates are unavailable.
   final Duration autoRefreshInterval;
+
   final List<StreamSubscription<void>> _subscriptions =
       <StreamSubscription<void>>[];
 
@@ -35,20 +39,37 @@ final class StorageInspectorController extends ChangeNotifier {
   StorageSortOption _sortOption = StorageSortOption.alphabetical;
   StorageItem? _selectedItem;
 
+  /// Adapters currently managed by the controller.
   List<StorageAdapter> get adapters => _adapters;
+
+  /// Latest snapshot for every configured adapter.
   List<StorageSnapshot> get snapshots => _snapshots;
+
+  /// Whether a refresh is currently in progress.
   bool get isLoading => _isLoading;
+
+  /// Index of the currently selected storage tab.
   int get selectedStorageIndex => _selectedStorageIndex;
+
+  /// Current lowercased search query.
   String get searchQuery => _searchQuery;
+
+  /// Active value kind filters.
   Set<StorageValueKind> get activeKinds => _activeKinds;
+
+  /// Current sort option applied to visible items.
   StorageSortOption get sortOption => _sortOption;
+
+  /// Currently selected storage item, if any.
   StorageItem? get selectedItem => _selectedItem;
 
+  /// The currently selected storage snapshot, if available.
   StorageSnapshot? get currentSnapshot =>
       _snapshots.isEmpty
           ? null
           : _snapshots[_selectedStorageIndex.clamp(0, _snapshots.length - 1)];
 
+  /// Items visible after applying search, filter, and sort state.
   List<StorageItem> get visibleItems {
     final items = List<StorageItem>.from(
       currentSnapshot?.items ?? const <StorageItem>[],
@@ -60,6 +81,7 @@ final class StorageInspectorController extends ChangeNotifier {
     return filtered;
   }
 
+  /// Loads initial data and starts any configured refresh listeners.
   Future<void> initialize() async {
     await refreshAll();
     await _bindLiveUpdates();
@@ -86,6 +108,7 @@ final class StorageInspectorController extends ChangeNotifier {
     }
   }
 
+  /// Refreshes every configured storage adapter.
   Future<void> refreshAll({bool silent = false}) async {
     if (!silent) {
       _isLoading = true;
@@ -126,6 +149,7 @@ final class StorageInspectorController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Refreshes a single storage adapter identified by [storageId].
   Future<void> refreshStorage(String storageId, {bool silent = false}) async {
     final adapter = _adapters.firstWhereOrNull(
       (candidate) => candidate.id == storageId,
@@ -144,11 +168,7 @@ final class StorageInspectorController extends ChangeNotifier {
       final snapshot = await adapter.load();
       _snapshots = List<StorageSnapshot>.from(_snapshots)..[index] = snapshot;
       _reselectCurrentItem();
-      if (!silent) {
-        notifyListeners();
-      } else {
-        notifyListeners();
-      }
+      notifyListeners();
     } catch (error) {
       _snapshots = List<StorageSnapshot>.from(_snapshots)
         ..[index] = StorageSnapshot(
@@ -170,22 +190,26 @@ final class StorageInspectorController extends ChangeNotifier {
     }
   }
 
+  /// Selects the storage tab at [index].
   void selectStorage(int index) {
     _selectedStorageIndex = index;
     _selectedItem = null;
     notifyListeners();
   }
 
+  /// Selects [item] as the active detail view target.
   void selectItem(StorageItem? item) {
     _selectedItem = item;
     notifyListeners();
   }
 
+  /// Updates the search query used for item filtering.
   void setSearchQuery(String value) {
     _searchQuery = value.trim().toLowerCase();
     notifyListeners();
   }
 
+  /// Toggles the active filter state for [kind].
   void toggleKind(StorageValueKind kind) {
     if (_activeKinds.contains(kind)) {
       _activeKinds = Set<StorageValueKind>.from(_activeKinds)..remove(kind);
@@ -195,16 +219,19 @@ final class StorageInspectorController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Clears every active value kind filter.
   void clearFilters() {
     _activeKinds = <StorageValueKind>{};
     notifyListeners();
   }
 
+  /// Sets the current item sort [option].
   void setSortOption(StorageSortOption option) {
     _sortOption = option;
     notifyListeners();
   }
 
+  /// Writes [value] back to storage for the provided [item].
   Future<void> updateItem(StorageItem item, Object? value) async {
     final adapter = _adapters.firstWhereOrNull(
       (candidate) => candidate.id == item.storageId,
@@ -220,6 +247,7 @@ final class StorageInspectorController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Deletes [item] from its backing storage adapter.
   Future<void> deleteItem(StorageItem item) async {
     final adapter = _adapters.firstWhereOrNull(
       (candidate) => candidate.id == item.storageId,
@@ -232,6 +260,7 @@ final class StorageInspectorController extends ChangeNotifier {
     await refreshStorage(item.storageId);
   }
 
+  /// Clears every value from the currently selected storage adapter.
   Future<void> clearCurrentStorage() async {
     final snapshot = currentSnapshot;
     if (snapshot == null) {
@@ -248,6 +277,7 @@ final class StorageInspectorController extends ChangeNotifier {
     await refreshStorage(snapshot.storageId);
   }
 
+  /// Exports the currently visible values using [format].
   String exportCurrentStorage(StorageExportFormat format) {
     return StorageExportFormatter.format(visibleItems, format);
   }

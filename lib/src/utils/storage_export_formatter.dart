@@ -7,6 +7,7 @@ import 'storage_value_codec.dart';
 final class StorageExportFormatter {
   const StorageExportFormatter._();
 
+  /// Formats [items] using the selected export [format].
   static String format(List<StorageItem> items, StorageExportFormat format) {
     switch (format) {
       case StorageExportFormat.json:

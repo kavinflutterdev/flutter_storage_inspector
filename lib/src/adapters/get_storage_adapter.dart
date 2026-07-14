@@ -12,9 +12,11 @@ import 'storage_adapter.dart';
 
 /// Adapter for GetStorage containers.
 final class GetStorageAdapter extends StorageAdapter {
+  /// Creates a GetStorage adapter for the given [container].
   GetStorageAdapter({this.container = 'GetStorage'})
     : _storage = GetStorage(container);
 
+  /// The GetStorage container name to inspect.
   final String container;
   final GetStorage _storage;
 
@@ -28,6 +30,7 @@ final class GetStorageAdapter extends StorageAdapter {
   @override
   bool get supportsLiveUpdates => true;
 
+  /// Ensures the target GetStorage container is initialized.
   Future<void> ensureInitialized() => GetStorage.init(container);
 
   @override

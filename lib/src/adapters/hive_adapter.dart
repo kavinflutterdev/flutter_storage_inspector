@@ -12,8 +12,10 @@ import 'storage_adapter.dart';
 
 /// Adapter for a single Hive box.
 final class HiveAdapter extends StorageAdapter {
+  /// Creates a Hive adapter for the provided [boxName].
   HiveAdapter({required this.boxName});
 
+  /// The Hive box name to inspect.
   final String boxName;
   Box<dynamic>? _box;
 

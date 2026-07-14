@@ -10,6 +10,7 @@ import 'storage_adapter.dart';
 
 /// Adapter for Flutter Secure Storage.
 final class FlutterSecureStorageAdapter extends StorageAdapter {
+  /// Creates a secure storage adapter.
   FlutterSecureStorageAdapter({FlutterSecureStorage? storage})
     : _storage = storage ?? const FlutterSecureStorage();
 

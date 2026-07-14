@@ -10,6 +10,7 @@ import 'storage_adapter.dart';
 
 /// Adapter for the asynchronous SharedPreferences API.
 final class SharedPreferencesAsyncAdapter extends StorageAdapter {
+  /// Creates a SharedPreferences Async adapter.
   SharedPreferencesAsyncAdapter() : _preferences = SharedPreferencesAsync();
 
   final SharedPreferencesAsync _preferences;

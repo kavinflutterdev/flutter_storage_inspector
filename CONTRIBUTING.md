@@ -4,24 +4,20 @@ Thanks for contributing to `flutter_storage_inspector`.
 
 ## Development Setup
 
-1. Install the Flutter SDK version used by this repository.
-2. Clone the repository and switch to a feature branch from `main`.
-3. Run `flutter pub get`.
-4. Run the example app if your change touches UI or adapter behavior.
+1. Install a compatible Flutter SDK.
+2. Fork and clone the repository.
+3. Create a feature branch from `main`.
+4. Run `flutter pub get`.
+5. Use the example app to validate UI and adapter changes.
 
-## Validation
+## Local Validation
 
-Before opening a pull request, run:
+Run the following commands before opening a pull request:
 
 ```bash
 dart format .
 flutter analyze
 flutter test
-```
-
-Also verify the example app:
-
-```bash
 cd example
 flutter test
 flutter build web
@@ -29,13 +25,13 @@ flutter build web
 
 ## Pull Requests
 
-- Keep changes focused and easy to review.
+- Keep each change focused and easy to review.
 - Add or update tests when behavior changes.
-- Update the README and changelog when user-facing behavior changes.
-- Prefer backward-compatible public API changes whenever possible.
+- Update package documentation when public APIs or workflows change.
+- Prefer backward-compatible API evolution when possible.
 
 ## Reporting Issues
 
 Use the issue templates once the public repository is configured. Include the
-storage backend, platform, Flutter version, expected behavior, and actual
-behavior when possible.
+Flutter version, platform, storage backend, expected behavior, and actual
+behavior whenever possible.

@@ -9,6 +9,7 @@ import '../adapters/storage_adapter.dart';
 final class StorageInspectorAdapters {
   const StorageInspectorAdapters._();
 
+  /// Returns a common starter adapter set for the inspector.
   static List<StorageAdapter> defaults({
     bool includeSharedPreferences = true,
     bool includeSharedPreferencesAsync = true,

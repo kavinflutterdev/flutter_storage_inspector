@@ -10,6 +10,7 @@ import 'storage_adapter.dart';
 
 /// Adapter for the legacy cached SharedPreferences API.
 final class SharedPreferencesAdapter extends StorageAdapter {
+  /// Creates a SharedPreferences adapter.
   const SharedPreferencesAdapter();
 
   @override

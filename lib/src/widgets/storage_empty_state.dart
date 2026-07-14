@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 /// Empty state shown when no storage items match the current query.
 class StorageEmptyState extends StatelessWidget {
+  /// Creates an empty-state message widget.
   const StorageEmptyState({required this.message, super.key});
 
+  /// Message shown beneath the empty-state icon.
   final String message;
 
   @override

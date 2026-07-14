@@ -1,3 +1,4 @@
+// Public exports for the flutter_storage_inspector package.
 export 'src/adapters/flutter_secure_storage_adapter.dart';
 export 'src/adapters/get_storage_adapter.dart';
 export 'src/adapters/hive_adapter.dart';

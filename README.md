@@ -2,39 +2,30 @@
 
 `flutter_storage_inspector` is a debug-only Flutter package for inspecting,
 searching, editing, exporting, and managing local application storage from a
-polished Material 3 interface.
+developer-focused Material 3 interface.
 
-## Overview
+## Project Overview
 
-The package is designed for Flutter developers who want fast visibility into
-local data during development without building temporary debug pages or adding
-repetitive print statements. Wrap your app, enable the inspector in debug, and
-open it through a floating bubble, a keyboard shortcut, or a configurable
-gesture.
+Flutter developers often need quick visibility into local storage while
+debugging app state, migrations, feature flags, and cached user data. This
+package provides a reusable inspector that can be attached to an app with
+minimal setup and automatically stays out of release builds.
 
 ## Features
 
 - Debug-only wrapper with automatic release-build suppression.
-- Overlay inspector with a draggable launcher bubble.
-- Optional full-screen inspector page.
-- SharedPreferences adapter.
-- SharedPreferences Async adapter.
-- GetStorage adapter support for one or more containers.
-- Flutter Secure Storage adapter support.
-- Hive adapter support for configured boxes.
-- Search by key, value, or storage source.
-- Type filters for `String`, `int`, `bool`, `double`, `List`, `Map`, `JSON`,
-  and `null`.
-- Sorting by key, value size, type, or recent edits.
-- Inline copy, edit, delete, clear, refresh, and clipboard-based export flows.
+- Overlay and full-screen presentation modes.
+- Floating launcher bubble, keyboard shortcut, and optional gesture access.
+- Search, filter, sort, refresh, edit, delete, clear, and export actions.
 - JSON tree viewer for structured values.
-- Responsive layout for mobile, tablet, and desktop.
+- Responsive Material 3 layout for mobile, tablet, desktop, and web.
+- Modular adapter architecture for supported storage backends.
 
 ## Installation
 
 ```yaml
 dependencies:
-  flutter_storage_inspector: ^0.0.1
+  flutter_storage_inspector: ^0.1.0
 ```
 
 ## Quick Start
@@ -55,7 +46,7 @@ runApp(
 );
 ```
 
-You can also attach it with `MaterialApp.builder`:
+You can also attach the inspector with `MaterialApp.builder`:
 
 ```dart
 MaterialApp(
@@ -66,31 +57,45 @@ MaterialApp(
 )
 ```
 
-## Supported Storage
+## Example Usage
 
-- SharedPreferences
-- SharedPreferences Async
-- GetStorage
-- Flutter Secure Storage
-- Hive
+The [`example/`](example) app demonstrates:
 
-## Example
-
-The [`example/`](example) app seeds sample data into supported storage backends
-and demonstrates both overlay and full-screen inspector access.
+- Package integration with a real Flutter application shell.
+- Seeded data for multiple storage adapters.
+- Overlay and full-screen inspector access.
+- Safe debug-time data mutation and refresh flows.
 
 ## Screenshots
 
-Screenshot placeholders will be added after the UI is finalized for the first
-stable release.
+Screenshot placeholders will be added after the first public repository is set
+up and visual assets are captured.
 
-## GIF Demonstration
+## GIF
 
-GIF demonstration placeholder.
+Animated demo placeholder.
+
+## Architecture Overview
+
+The package is organized around a small set of composable layers:
+
+- `adapters/`: storage-specific read, write, delete, clear, and watch logic.
+- `controllers/`: refresh, filter, sort, and mutation orchestration.
+- `models/`: immutable state and configuration objects.
+- `ui/` and `widgets/`: reusable inspector screens and presentation widgets.
+- `utils/` and `themes/`: value formatting, export helpers, and visual tokens.
+
+## Supported Storage Adapters
+
+- `SharedPreferencesAdapter`
+- `SharedPreferencesAsyncAdapter`
+- `GetStorageAdapter`
+- `FlutterSecureStorageAdapter`
+- `HiveAdapter`
 
 ## FAQ
 
-**Does this run in release builds?**
+**Does the inspector run in release builds?**
 
 No. `StorageInspector` returns the child app unchanged when `kReleaseMode` is
 true.
@@ -102,23 +107,21 @@ backends.
 
 **Why do Hive boxes still need configuration?**
 
-Hive does not expose every possible box globally unless it is opened. The
-package inspects the boxes you explicitly register.
+Hive only exposes boxes that are already known and opened by the application.
+The inspector reads the boxes you explicitly register.
 
-## Troubleshooting
+## Roadmap
 
-- If a storage tab is empty, confirm that the storage backend has been
-  initialized before launching the app.
-- If secure storage is unsupported on a specific platform target, the adapter
-  may surface a backend error message in the inspector tab.
-- If you do not see the overlay, confirm `enabled` is `true` and the app is not
-  running in release mode.
+- Add additional export destinations beyond clipboard-based flows.
+- Add import and restore workflows.
+- Expand adapter support for more local persistence libraries.
+- Add richer visual assets and package documentation examples.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, validation, and pull request
-guidance.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, validation
+commands, and pull request guidance.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+This project is licensed under the MIT License. See [LICENSE](LICENSE).

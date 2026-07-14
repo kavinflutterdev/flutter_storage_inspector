@@ -10,6 +10,7 @@ import 'storage_bubble.dart';
 
 /// Debug-only wrapper that injects a local storage inspector into an app.
 class StorageInspector extends StatefulWidget {
+  /// Creates a debug-only wrapper around [child].
   const StorageInspector({
     required this.child,
     required this.adapters,
@@ -19,12 +20,22 @@ class StorageInspector extends StatefulWidget {
     super.key,
   });
 
+  /// App subtree wrapped by the inspector integration.
   final Widget child;
+
+  /// Storage adapters that should be available in the inspector.
   final List<StorageAdapter> adapters;
+
+  /// Optional externally managed controller instance.
   final StorageInspectorController? controller;
+
+  /// Whether the inspector is active in non-release builds.
   final bool enabled;
+
+  /// Visual and interaction options for the inspector.
   final StorageInspectorOptions options;
 
+  /// Returns a [TransitionBuilder] for attaching the inspector to `MaterialApp`.
   static TransitionBuilder builder({
     required List<StorageAdapter> adapters,
     StorageInspectorController? controller,
@@ -178,13 +189,16 @@ class _StorageInspectorState extends State<StorageInspector> {
             onTap: _handleTapGesture,
             onLongPress:
                 widget.options.enableLongPressGesture ? _openInspector : null,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                widget.child,
-                if (widget.options.showBubble)
-                  StorageBubble(onTap: _openInspector),
-              ],
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  widget.child,
+                  if (widget.options.showBubble)
+                    StorageBubble(onTap: _openInspector),
+                ],
+              ),
             ),
           ),
         ),

@@ -7,6 +7,7 @@ import 'type_badge.dart';
 
 /// A list tile representing one storage value.
 class StorageItemTile extends StatelessWidget {
+  /// Creates a list tile for a storage item.
   const StorageItemTile({
     required this.item,
     required this.selected,
@@ -15,9 +16,16 @@ class StorageItemTile extends StatelessWidget {
     super.key,
   });
 
+  /// Item displayed by the tile.
   final StorageItem item;
+
+  /// Whether the tile is currently selected.
   final bool selected;
+
+  /// Callback invoked when the tile is tapped.
   final VoidCallback onTap;
+
+  /// Callback invoked when the copy action is pressed.
   final VoidCallback onCopy;
 
   @override

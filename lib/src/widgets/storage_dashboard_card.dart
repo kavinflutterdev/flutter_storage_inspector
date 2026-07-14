@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 /// Summary card for one storage backend.
 class StorageDashboardCard extends StatelessWidget {
+  /// Creates a summary card for a storage backend.
   const StorageDashboardCard({
     required this.title,
     required this.metrics,
@@ -10,9 +11,16 @@ class StorageDashboardCard extends StatelessWidget {
     super.key,
   });
 
+  /// Card title shown above the metric list.
   final String title;
+
+  /// Summary strings rendered inside the card.
   final List<String> metrics;
+
+  /// Whether the card is highlighted as selected.
   final bool isSelected;
+
+  /// Callback invoked when the card is tapped.
   final VoidCallback onTap;
 
   @override

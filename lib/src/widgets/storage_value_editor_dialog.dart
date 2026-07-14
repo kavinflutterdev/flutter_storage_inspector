@@ -6,8 +6,10 @@ import '../utils/storage_value_codec.dart';
 
 /// Dialog for editing a storage item's value.
 class StorageValueEditorDialog extends StatefulWidget {
+  /// Creates a dialog for editing [item].
   const StorageValueEditorDialog({required this.item, super.key});
 
+  /// Item being edited.
   final StorageItem item;
 
   @override

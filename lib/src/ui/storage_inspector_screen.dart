@@ -5,13 +5,17 @@ import 'storage_inspector_panel.dart';
 
 /// Full-screen route for the inspector.
 class StorageInspectorScreen extends StatefulWidget {
+  /// Creates the full-screen inspector route.
   const StorageInspectorScreen({
     required this.controller,
     this.title = 'Storage Inspector',
     super.key,
   });
 
+  /// Controller used to drive the inspector state.
   final StorageInspectorController controller;
+
+  /// Title shown in the app bar and panel header.
   final String title;
 
   @override

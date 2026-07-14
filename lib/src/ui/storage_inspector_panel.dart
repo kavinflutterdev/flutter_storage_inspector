@@ -19,6 +19,7 @@ import '../widgets/type_badge.dart';
 
 /// Main inspector content used by both overlay and full-screen modes.
 class StorageInspectorPanel extends StatelessWidget {
+  /// Creates a reusable inspector panel widget.
   const StorageInspectorPanel({
     required this.controller,
     required this.title,
@@ -26,8 +27,13 @@ class StorageInspectorPanel extends StatelessWidget {
     super.key,
   });
 
+  /// Controller that provides inspector state and actions.
   final StorageInspectorController controller;
+
+  /// Title shown in the panel header.
   final String title;
+
+  /// Optional callback used to close the surrounding surface.
   final VoidCallback? onClose;
 
   @override
@@ -170,7 +176,7 @@ class _Header extends StatelessWidget {
               Text(
                 snapshot == null
                     ? 'No adapters configured.'
-                    : '${snapshot.storageName} • ${controller.visibleItems.length} visible item(s)',
+                    : '${snapshot.storageName} - ${controller.visibleItems.length} visible item(s)',
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ],

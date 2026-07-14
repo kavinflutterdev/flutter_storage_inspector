@@ -7,6 +7,7 @@ import '../models/storage_value_kind.dart';
 final class StorageValueCodec {
   const StorageValueCodec._();
 
+  /// Infers the most appropriate [StorageValueKind] for [value].
   static StorageValueKind inferKind(Object? value) {
     if (value == null) {
       return StorageValueKind.nullValue;
@@ -36,6 +37,7 @@ final class StorageValueCodec {
     return StorageValueKind.unknown;
   }
 
+  /// Attempts to decode [value] as JSON and returns `null` on failure.
   static Object? tryDecodeJson(String value) {
     try {
       return jsonDecode(value);
@@ -44,6 +46,7 @@ final class StorageValueCodec {
     }
   }
 
+  /// Returns a compact preview string suitable for list rows.
   static String preview(Object? value) {
     final formatted = formatCompact(value);
     if (formatted.length <= 80) {
@@ -52,6 +55,7 @@ final class StorageValueCodec {
     return '${formatted.substring(0, 77)}...';
   }
 
+  /// Formats [value] as a compact single-line string.
   static String formatCompact(Object? value) {
     if (value == null) {
       return 'null';
@@ -68,6 +72,7 @@ final class StorageValueCodec {
     return value.toString();
   }
 
+  /// Formats [value] as a multi-line pretty-printed string when possible.
   static String formatPretty(Object? value) {
     if (value == null) {
       return 'null';
@@ -85,6 +90,7 @@ final class StorageValueCodec {
     return value.toString();
   }
 
+  /// Returns the best value for visual rendering for [item].
   static Object? visualValue(StorageItem item) {
     if (item.kind == StorageValueKind.json && item.value is String) {
       return tryDecodeJson(item.value as String) ?? item.value;
@@ -92,10 +98,12 @@ final class StorageValueCodec {
     return item.value;
   }
 
+  /// Estimates the encoded byte size of [value].
   static int estimatedSizeBytes(Object? value) {
     return utf8.encode(formatCompact(value)).length;
   }
 
+  /// Returns a simple length estimate for [value].
   static int valueLength(Object? value) {
     if (value == null) {
       return 0;
@@ -109,6 +117,7 @@ final class StorageValueCodec {
     return value.toString().length;
   }
 
+  /// Encodes [value] as a string for string-only storage backends.
   static String encodeForStringStorage(Object? value) {
     if (value == null) {
       return 'null';
@@ -122,6 +131,7 @@ final class StorageValueCodec {
     return value.toString();
   }
 
+  /// Parses edited [input] according to [kind].
   static Object? parseEditedValue(String input, StorageValueKind kind) {
     switch (kind) {
       case StorageValueKind.string:

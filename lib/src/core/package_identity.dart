@@ -1,4 +1,4 @@
-/// Package-level metadata exposed while implementation is still in progress.
+/// Package-level metadata exposed by the public library.
 final class FlutterStorageInspectorPackage {
   const FlutterStorageInspectorPackage._();
 

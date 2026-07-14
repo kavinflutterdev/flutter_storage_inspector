@@ -4,8 +4,10 @@ import '../models/storage_value_kind.dart';
 
 /// Compact badge showing the inferred value type.
 class TypeBadge extends StatelessWidget {
+  /// Creates a badge for the provided value [kind].
   const TypeBadge({required this.kind, super.key});
 
+  /// Inferred kind displayed by the badge.
   final StorageValueKind kind;
 
   @override

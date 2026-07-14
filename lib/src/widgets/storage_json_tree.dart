@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 
 /// Recursive JSON viewer for nested map and list values.
 class StorageJsonTree extends StatelessWidget {
+  /// Creates a recursive JSON tree widget.
   const StorageJsonTree({required this.value, this.label, super.key});
 
+  /// Current value rendered by this tree node.
   final Object? value;
+
+  /// Optional label shown for this tree node.
   final String? label;
 
   @override

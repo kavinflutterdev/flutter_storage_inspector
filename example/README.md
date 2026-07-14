@@ -9,3 +9,9 @@ This example app demonstrates:
 - Hive sample data
 - Overlay inspector access
 - Full-screen inspector access
+
+Run it with:
+
+```bash
+flutter run
+```

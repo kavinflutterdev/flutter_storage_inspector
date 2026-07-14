@@ -4,8 +4,10 @@ import '../themes/storage_inspector_theme.dart';
 
 /// Draggable floating launcher bubble for the inspector.
 class StorageBubble extends StatefulWidget {
+  /// Creates a floating bubble that opens the inspector.
   const StorageBubble({required this.onTap, super.key});
 
+  /// Callback invoked when the bubble is tapped.
   final VoidCallback onTap;
 
   @override
@@ -18,23 +20,28 @@ class _StorageBubbleState extends State<StorageBubble> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final screenSize = MediaQuery.sizeOf(context);
+    const bubbleSize = 58.0;
     return Positioned(
       left: _offset.dx,
       top: _offset.dy,
-      child: Draggable(
-        feedback: _BubbleBody(colorScheme: colorScheme, shadow: true),
-        childWhenDragging: const SizedBox.shrink(),
-        onDragEnd: (details) {
-          final box = context.findRenderObject() as RenderBox?;
-          final local = box?.globalToLocal(details.offset) ?? details.offset;
+      child: GestureDetector(
+        onTap: widget.onTap,
+        onPanUpdate: (details) {
           setState(() {
-            _offset = Offset(local.dx.clamp(8, 9999), local.dy.clamp(8, 9999));
+            _offset = Offset(
+              (_offset.dx + details.delta.dx).clamp(
+                8.0,
+                screenSize.width - bubbleSize,
+              ),
+              (_offset.dy + details.delta.dy).clamp(
+                8.0,
+                screenSize.height - bubbleSize,
+              ),
+            );
           });
         },
-        child: GestureDetector(
-          onTap: widget.onTap,
-          child: _BubbleBody(colorScheme: colorScheme),
-        ),
+        child: _BubbleBody(colorScheme: colorScheme, shadow: true),
       ),
     );
   }
