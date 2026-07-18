@@ -1,5 +1,9 @@
 # flutter_storage_inspector
 
+[![pub package](https://img.shields.io/pub/v/flutter_storage_inspector.svg)](https://pub.dev/packages/flutter_storage_inspector)
+[![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux-blue)](https://pub.dev/packages/flutter_storage_inspector)
+[![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/kavinflutterdev/flutter_storage_inspector/blob/main/LICENSE)
+
 `flutter_storage_inspector` is a debug-only Flutter package for inspecting,
 searching, editing, exporting, and managing local application storage from a
 developer-focused Material 3 interface.
