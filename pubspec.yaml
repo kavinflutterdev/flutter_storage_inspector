@@ -2,7 +2,7 @@ name: flutter_storage_inspector
 description: >
   A debug-only Flutter package for inspecting, searching, editing, exporting,
   and managing local application storage with a developer-focused UI.
-version: 0.1.1
+version: 0.2.0
 homepage: https://github.com/kavinflutterdev/flutter_storage_inspector
 repository: https://github.com/kavinflutterdev/flutter_storage_inspector
 issue_tracker: https://github.com/kavinflutterdev/flutter_storage_inspector/issues

@@ -5,7 +5,7 @@ import '../utils/storage_metrics.dart';
 import '../utils/storage_value_codec.dart';
 import 'type_badge.dart';
 
-/// A list tile representing one storage value.
+/// A list tile representing one storage key/value pair.
 class StorageItemTile extends StatelessWidget {
   /// Creates a list tile for a storage item.
   const StorageItemTile({
@@ -22,7 +22,7 @@ class StorageItemTile extends StatelessWidget {
   /// Whether the tile is currently selected.
   final bool selected;
 
-  /// Callback invoked when the tile is tapped.
+  /// Callback invoked when the tile body is tapped.
   final VoidCallback onTap;
 
   /// Callback invoked when the copy action is pressed.
@@ -31,58 +31,124 @@ class StorageItemTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    return Card(
-      margin: const EdgeInsets.only(bottom: 10),
-      color: selected ? colorScheme.secondaryContainer : null,
-      child: ListTile(
-        onTap: onTap,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 18,
-          vertical: 12,
-        ),
-        title: Text(
-          item.key,
-          style: Theme.of(
-            context,
-          ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
-        ),
-        subtitle: Padding(
-          padding: const EdgeInsets.only(top: 10),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                StorageValueCodec.preview(item.value),
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  TypeBadge(kind: item.kind),
-                  Chip(
-                    label: Text(item.storageName),
-                    visualDensity: VisualDensity.compact,
-                  ),
-                  Chip(
-                    label: Text(
-                      StorageMetrics.formatBytes(
-                        StorageValueCodec.estimatedSizeBytes(item.value),
+    final textTheme = Theme.of(context).textTheme;
+
+    final preview = StorageValueCodec.preview(item.value);
+    final sizeLabel = StorageMetrics.formatBytes(
+      StorageValueCodec.estimatedSizeBytes(item.value),
+    );
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Material(
+        color:
+            selected
+                ? colorScheme.secondaryContainer
+                : colorScheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(16),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 4, 14),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Left: key + value preview
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Key name
+                      Text(
+                        item.key,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color:
+                              selected
+                                  ? colorScheme.onSecondaryContainer
+                                  : colorScheme.onSurface,
+                        ),
                       ),
-                    ),
-                    visualDensity: VisualDensity.compact,
+                      const SizedBox(height: 4),
+                      // Value preview
+                      Text(
+                        preview,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.bodySmall?.copyWith(
+                          color:
+                              selected
+                                  ? colorScheme.onSecondaryContainer.withValues(
+                                    alpha: 0.75,
+                                  )
+                                  : colorScheme.onSurfaceVariant,
+                          fontFamily: 'monospace',
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      // Type + source + size badges
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        children: [
+                          TypeBadge(kind: item.kind),
+                          _MetaBadge(label: item.storageName),
+                          _MetaBadge(label: sizeLabel),
+                        ],
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            ],
+                ),
+                // Right: copy action — 48×48 min touch target
+                SizedBox(
+                  width: 48,
+                  height: 48,
+                  child: IconButton(
+                    onPressed: onCopy,
+                    icon: const Icon(Icons.copy_rounded, size: 18),
+                    tooltip: 'Copy value',
+                    style: IconButton.styleFrom(
+                      foregroundColor:
+                          selected
+                              ? colorScheme.onSecondaryContainer
+                              : colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
-        trailing: IconButton(
-          onPressed: onCopy,
-          icon: const Icon(Icons.copy_rounded),
-          tooltip: 'Copy value',
+      ),
+    );
+  }
+}
+
+class _MetaBadge extends StatelessWidget {
+  const _MetaBadge({required this.label});
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        child: Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: Theme.of(
+            context,
+          ).textTheme.labelSmall?.copyWith(color: colorScheme.onSurfaceVariant),
         ),
       ),
     );
